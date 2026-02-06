@@ -1,0 +1,88 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 100%; }
+body { min-height: 100vh; background: #0f0f0f; color: #e5e7eb; display: flex; align-items: center; justify-content: center; font-family: Consolas, Menlo, monospace; overflow-x: hidden; padding: 16px; }
+
+.error { width: 100%; max-width: 760px; padding: 28px; }
+.error h1 { font-size: clamp(40px, 10vw, 64px); margin-bottom: 6px; }
+.error h2 { font-size: clamp(16px, 4vw, 20px); font-weight: normal; margin-bottom: 20px; }
+.error p { font-size: clamp(12px, 2.5vw, 14px); color: #9ca3af; line-height: 1.7; margin-bottom: 28px; }
+.error ul { font-size: clamp(11px, 2vw, 13px); color: #6b7280; margin-bottom: 36px; padding-left: 18px; }
+.error button { font-family: inherit; background: #1a1a1a; border: 1px solid #333; color: #e5e7eb; padding: clamp(8px, 2vw, 10px) clamp(16px, 4vw, 22px); cursor: pointer; border-radius: 4px; letter-spacing: 0.5px; }
+
+body.card-mode { 
+	font-family: 'Crimson Text', serif; 
+	background: #111; 
+	color: #fff; 
+	justify-content: center; 
+	align-items: center; 
+	padding: clamp(10px, 3vw, 30px); 
+	min-height: 100vh; 
+	overflow-x: hidden;
+}
+
+.handwritten { font-family: 'Dancing Script', cursive; }
+.perspective { perspective: 1500px; }
+
+/* Make image/background elements scale */
+img, .bg-cover, .w-full img { max-width: 100%; height: auto; display: block; }
+
+/* Responsive card container */
+.group, .relative { 
+	width: 100%; 
+	max-width: min(95vw, 95vh * 1.45); 
+	box-sizing: border-box;
+	margin: auto;
+}
+
+/* Universal responsive text with clamp */
+h1 { font-size: clamp(24px, 6vw, 48px); }
+h2 { font-size: clamp(18px, 5vw, 32px); }
+p { font-size: clamp(12px, 1.8vw, 16px); }
+button { 
+	padding: clamp(6px, 1.5vw, 12px) clamp(12px, 3vw, 20px);
+	font-size: clamp(9px, 1.5vw, 12px);
+	border-radius: 20px;
+}
+
+/* Small text scaling */
+.text-sm { font-size: clamp(10px, 1.5vw, 13px); }
+.text-\[8px\], .text-\[9px\], .text-\[10px\], .text-\[11px\] { font-size: clamp(8px, 1.2vw, 11px); }
+
+/* Spacing adjustments */
+.p-1 { padding: clamp(4px, 1vw, 8px); }
+.p-3 { padding: clamp(8px, 1.5vw, 12px); }
+.p-5 { padding: clamp(10px, 2vw, 20px); }
+.p-8 { padding: clamp(16px, 3vw, 32px); }
+.pt-3 { padding-top: clamp(8px, 1.5vw, 12px); }
+.gap-3 { gap: clamp(8px, 1.5vw, 12px); }
+
+/* Mobile tablet portrait - Extra small */
+@media (max-width: 360px) {
+	body { padding: 8px; }
+	.error { padding: 10px; }
+	.relative { margin-left: auto; margin-right: auto; }
+}
+
+/* Mobile - Small */
+@media (max-width: 480px) {
+	body { padding: 10px; }
+	.error { padding: 12px; }
+	.relative { margin-left: auto; margin-right: auto; }
+	.group { max-width: 100%; }
+}
+
+/* Mobile landscape & Large phones */
+@media (max-width: 768px) and (orientation: landscape) {
+	body { padding: 8px; min-height: auto; }
+	.group, .relative { max-width: 100%; }
+}
+
+/* Tablets */
+@media (min-width: 481px) and (max-width: 1024px) {
+	.group, .relative { max-width: 90%; }
+}
+
+/* Large screens */
+@media (min-width: 1025px) {
+	.group, .relative { max-width: 600px; }
+}
